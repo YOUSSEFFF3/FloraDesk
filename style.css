@@ -115,6 +115,7 @@ width: 350px;
     background-color: rgb(202, 196, 196);
     margin: 1rem;
     margin-top: 3rem;
+    gap:1rem ;
     border-radius: 15px;
     padding: 20px 0;
     display: flex;
