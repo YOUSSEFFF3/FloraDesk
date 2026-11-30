@@ -1,0 +1,191 @@
+* {
+    margin: 0%;
+    padding: 0%;
+}
+
+.petite-titre {
+    background-color: green;
+    /* border:1px solid red ; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: antiquewhite;
+}
+
+.cart-kpi {
+    border: 2px solid rgb(225, 223, 223);
+    width: 300px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 1rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+
+}
+
+.kpe {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+h2 {
+    padding: 1rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+
+.card-meteo {
+    /* gap: 5rem; */
+    margin: 1rem;
+    margin-top: 3rem;
+    border: 3px solid rgb(1, 50, 8);
+    padding: 1rem;
+    border-radius: 15px;
+    
+}
+
+.cart {
+    width: 200px;
+border: 2px solid red;
+display: flex;
+justify-content: center;
+align-items: center;
+height:150px ;
+border-radius: 15px;
+padding: 6px;
+}
+
+.meteo-donne{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem;
+
+}
+.select-box{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items:center ;
+}
+h3{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.inputs{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 1rem;
+    
+}
+.input-group{
+width: 350px;
+}
+.label-input{
+    display: flex;
+    flex-direction: column;
+}
+.crud-buttons{
+    display: flex;
+    justify-content: space-evenly;
+     margin-bottom: 1rem;
+     height: 3rem;
+    /* border:1px solid red */
+}
+
+
+.card{
+    /* margin-top: 2rem; */
+    margin-left: 1rem;
+}
+.card-body{
+    padding: 1rem;
+}
+.card-body>img{
+    height: 300px;
+}
+.cart-coutener{
+    background-color: rgb(202, 196, 196);
+    margin: 1rem;
+    margin-top: 3rem;
+    border-radius: 15px;
+    padding: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.category-box{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* border: 1px solid red; */
+
+}
+
+.category{
+    background-color: green;
+    color: #fff;
+    padding: 7px;
+}
+.scientificName{
+    color: rgb(118, 118, 118);
+    font-style: italic;
+}
+.titre-prix{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.price{
+    margin-top:0 ;
+    padding-right: 1rem;
+    color: green;
+    border: 3px solid green ;
+    padding: 6px;
+    border-radius: 15px;
+}
+.card-body { position: relative; }
+
+.crud-buttons {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #5a6b60;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.icon-btn:hover { background: #fff; }
+.icon-btn.danger { color: #a0453b; }
+.bi-pencil>img{
+    width: 32px;
+}
+.stoke-message{
+    color: rgb(236, 52, 52);
+}
+.message-card{
+background-color: rgb(248, 151, 151);
+border:rgb(248, 151, 151) ;
+}
+.contite-palnt{
+    padding: 7px;
+}
