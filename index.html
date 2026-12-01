@@ -127,7 +127,7 @@
             <div class="dialog-box">
             <dialog class="dialog dialog-slide-up" id="slideUpDialog" aria-labelledby="slideUpDialogLabel">
                 <div class="dialog-header">
-                    <h1 class="dialog-title" id="slideUpDialogLabel">Slide up dialog</h1>
+                    <h2 class="dialog-title" id="slideUpDialogLabel">Slide up dialog</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
                 </div>
                 <div class="dialog-body">
@@ -167,7 +167,7 @@
                         </div>
                         <div>
                             <label for="quantity">Quantity</label>
-                            <input type="number" id="quantity" name="quantity" class="form-control" min="0"
+                            <input type="number" id="quantity" name="quantity" class="form-control" min="1"
                                 placeholder="46" required>
                         </div>
                         <div>
@@ -180,14 +180,11 @@
                             <input type="url" id="image" name="image" class="form-control"
                                 placeholder="https://images.unsplash.com/..." required>
                         </div>
-
-                        <button type="submit">Save</button>
-                        <button type="button" class="return">Return</button>
+                        <div class="dialog-footer">
+                            <button type="button" class="btn-solid theme-danger " data-bs-dismiss="dialog">Close</button>
+                            <button type="submit" class="btn-solid theme-primary submit-btn">Save changes</button>
+                        </div>
                     </form>
-                </div>
-                <div class="dialog-footer">
-                    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
-                    <button type="button" class="btn-solid theme-primary">Save changes</button>
                 </div>
             </dialog>
             </div>
@@ -249,5 +246,6 @@
     crossorigin="anonymous"></script>
 <script type="module" src="./js/functions.js"></script>
 <script type="module" src="./js/plants.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </html>

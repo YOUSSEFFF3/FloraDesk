@@ -200,3 +200,30 @@ border:rgb(248, 151, 151) ;
     font-size: larger;
     font-weight: bold ;
 }
+.dialog-box>dialog{
+    margin: auto;
+    padding: 2rem;
+    font-size: larger;
+    gap: 1rem;
+}
+.dialog-footer{
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem;
+    font-size: larger;
+}
+.dialog-footer>button{
+    padding: 10px;
+}
+.dialog-title{
+    font-weight: 900;
+    font-size: larger;
+    
+}
+.plant-form>div>label{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: medium;
+    font-style: italic;
+margin-top:1rem ;
+
+}

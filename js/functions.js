@@ -1,18 +1,43 @@
 import { les_plants } from "./plants.js";
 let plantsArray = les_plants.plants
-console.log(plantsArray);
-let expositionArray=[]
+
+const nameRegex = /^[A-Za-zÀ-ÿ' -]{2,50}$/
+
+const quantityRegex = /^\d{1,4}$/
+
+const priceRegex = /^\d{1,5}(\.\d{1,2})?$/
+
+const imageRegex = /^https?:\/\/\S+$/
+
+const Name = document.querySelector("input[name=name]")
+console.log(Name);
+
+const dialog = document.querySelector("#slideUpDialog")
+
+
+const Quantity = document.querySelector("input[name=quantity]")
+
+const Price = document.querySelector("input[name=price]")
+
+const Image = document.querySelector("input[name=image]")
+
+
+
+
+
+let expositionArray = []
+
 function affichageDesCarts(params) {
     let display_box = document.querySelector(".cart-coutener")
     display_box.innerHTML = ""
     params.forEach(element => {
         expositionArray.forEach(i => {
-            if (i!=element.exposition) {
-                return  expositionArray.push(element.exposition)    
+            if (i != element.exposition) {
+                return expositionArray.push(element.exposition)
             }
         });
-        if (element.quantity<5) {
-        display_box.innerHTML += `
+        if (element.quantity < 5) {
+            display_box.innerHTML += `
     <div class="card" style="width: 25rem;">
                     <div class="card-body">
                         <img src="${element.image}"
@@ -55,9 +80,8 @@ function affichageDesCarts(params) {
                         </div>
                     </div>
                 </div>`
-                console.log(display_box.innerHTML);
-                
-}else display_box.innerHTML += `
+
+        } else display_box.innerHTML += `
     <div class="card" style="width: 25rem;">
                     <div class="card-body">
                         <img src="${element.image}"
@@ -99,10 +123,63 @@ function affichageDesCarts(params) {
                 </div>`
     });
 }
-affichageDesCarts(plantsArray)
-console.log(expositionArray);
 
 
-function modification(params) {
-    
+function validationRegex(element, regex) {
+        console.log(element, element.value, regex.test(element.value))
+
+    return regex.test(element.value)
+
 }
+
+
+function validationGenerale() {
+    let validationTotale = [
+        validationRegex(Name, nameRegex),
+        validationRegex(Quantity, quantityRegex),
+        validationRegex(Price, priceRegex),
+        validationRegex(Image, imageRegex),
+    ]
+    console.log(validationTotale);
+    
+    return validationTotale.every(validation => validation === true)
+
+}
+
+let formAjout = document.querySelector(".plant-form")
+affichageDesCarts(plantsArray)
+
+function ajouterUnePlant(e) {
+
+    e.preventDefault()
+    if (validationGenerale()) {
+       
+        let objectForm = Object.fromEntries(new FormData(formAjout))
+
+      objectForm.id = `plt- ${(plantsArray.length + 1).padStart(3, "0")}`
+        
+      plantsArray.push(objectForm)
+      
+      console.log(plantsArray.length);
+      
+      dialog.close() 
+      
+      formAjout.reset()
+      
+      affichageDesCarts(plantsArray)
+
+    }else {
+          dialog.close()
+        Swal.fire({
+            title: "Oops.. something is wrong",
+            text: "Check the fields and try again",
+            icon: "error"
+        }).then(() => dialog.showModal())
+
+    }
+
+}
+
+console.log(formAjout);
+formAjout.addEventListener("submit", ajouterUnePlant)
+
