@@ -9,11 +9,19 @@ const priceRegex = /^\d{1,5}(\.\d{1,2})?$/
 
 const imageRegex = /^https?:\/\/\S+$/
 
+const Category = document.querySelector("select[name=category]")
+
+console.log(category);
+
+const Exposition = document.querySelector("select[name=exposition]")
+
 const Name = document.querySelector("input[name=name]")
+
 console.log(Name);
 
 const dialog = document.querySelector("#slideUpDialog")
 
+const ScientificName = document.querySelector("input[name=scientificName]")
 
 const Quantity = document.querySelector("input[name=quantity]")
 
@@ -21,9 +29,9 @@ const Price = document.querySelector("input[name=price]")
 
 const Image = document.querySelector("input[name=image]")
 
+const id = document.querySelector("input[name=id]")
 
-
-
+let ajout_btn = document.querySelector(".ajout")
 
 let expositionArray = []
 
@@ -69,7 +77,7 @@ function affichageDesCarts(params) {
                             <span class="stoke-message">Stock critique — réapprovisionnement conseillé</span>
                         </div>
                         <div class="crud-buttons">
-                            <button class="icon-btn" title="Modifier" aria-label="Modifier" data-id=${element.id}>
+                            <button class="icon-btn modifier-boton" title="Modifier" aria-label="Modifier" data-id=${element.id}>
                                 <span class="bi bi-pencil">
                                     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE+klEQVR4nO2bW2gdRRjH57SpV/ASSHb+/9nkQIio8e7BGwqKvqi1VvBVBMUXkZoHW6gPSkUfRG1tvaCCikYlVfBe22rVB+8oPvVJq/VF0VattV7SQknlS76J62bP2T1twpk97h/2oWdmJ/P7z87M981ujalUqVIZBaABYBTASpKXGWNq5n+ihQAeI3kgeQF4b2ho6FjT5VpIckyBJ0iuA3APyR3622fdbMICAM/qiP/pnLvEF5AcAPCNln0Zx3Gv6UL4Z7Lgu9YEa+11ADaQvDMx8nsAXNTsHgCDJL8t/XQguTy9yDUb+a57EjC9rUnn9wO4C8CvOqLvNhqNRQXbKOeTgH/h5Vqhv53tTSD5cteagP/CS6eXJcq62wTMht8Sx/GRqTpzYcL7sqOYkARgWWLOvwjgqST8yMjIYcPDw4fPgQk/6X1Xm4C0gOQfJCedc9dndRzANlnVfax/CCas0qfgPhOSAPygHVuT/L2vr8+S3K6gH6TuadsEkmv179xtQhKA8cTcnzEBwNJWi1c7JkjwpLmD1L3AhCIA9yvkPgB7UybUrLUXAzjK17fW9klsYK2tFzVB4HWaSduPm0DhlzrnFmeYMKMoivpJbtXyVYl2mpqg8Hu0bEyySROCADyQhPe/tzKB5NsKslWehFR7s0woHXyeCZIUkdwsT4LJUNIECZuDh2eL/ThvOohkYST5oQQ5TeKE4OBXF4EvYkIURUfL7qBl21LzPmnCHaaM8HkmSFqsgNslWDIpyU6h92wwgcEvaff+JibUxMj+/v7I15PwGcCtepawX+rLoYrppACsaQUfx/G5JN9xzp3fqp28NUHht6QSqttNyPDOufMA7NY6o3nttTIBwNNBwZN8MAF/VQ78emNMT5F2m5kgWWQo8LUE/N4seM3w2oZvZoJkkX7OBw8viuN4WIOU59qFF0VRdArJnzPeDHUcfm0r+N7e3mPkcEP/eVCnMlEUnerfApH8CMD3elQ+c3zWcXjn3OImc/43PZIycwC/0Ud/nT7iqhWEn5rzJJ/IaKNHTmn8KXAePIC3EvCm0/DrisI3WfAEfr2P6soKvy8rvNX397u0zksZ8PKm93kt3y1mZbRxEskf1aBN9Xr9CBMg/JL5gLfWnlzBs4LfFBL8QxU85g/eOXd6IsLbWMEHoFoFz3mHPyNEeEPyXu34hLX28pwIb7xVhFcEHsAbiUSps4qn09VJHZVJAF/r+7vlzrlL5epaeJEcJGrHJHv7O513J/Lv8Ywz93LDi0jepp1bLUC6SN0A4BGSn6sBOw4GnuSZAH7ROq8HB5+a/yvNbMnC9pdMjdTnZ20veKFkdbNE8kkFuWl26dTq/6lC3Fyv14/rmpH3IvmadvQakyGfD/hFkuTOovDSdtDwIgAfK9CFJkMDAwOUUyAAnyQXSdkd0nVJnlUqeBGAr7TDJ5p89ZD8IsuAUsKLZPuTTg8ODh5vCgjAowq5osmcD+YYK1eNRmORD4Jk+ytyD8kbE2d+fuT96+lXSzPyIufcCYkFbmccx6eZHOn2NvWePjXyG0oz8l7W2itSEV+uCfo9zoSGzbv8yBf9gDEoYfr9+oEsE2RNkDxBtjoxSv9Dw6h+0u4XO7leKSW8yKfAh3CNlRZeJMlJC7jfSX6n+cBmki+IYfoN7i3W2nNM2WWtvRbAmyQflungnLtSFsZSj2qlSpVMC/0DDPtPDQaVBT8AAAAASUVORK5CYII=" 
                                     alt="edit"></span>
@@ -110,7 +118,7 @@ function affichageDesCarts(params) {
                             </div>
                         </div>
                         <div class="crud-buttons">
-                            <button class="icon-btn" title="Modifier" aria-label="Modifier" data-id=${element.id}>
+                            <button class="icon-btn modifier-boton" title="Modifier" aria-label="Modifier" data-id=${element.id}>
                                 <span class="bi bi-pencil">
                                     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE+klEQVR4nO2bW2gdRRjH57SpV/ASSHb+/9nkQIio8e7BGwqKvqi1VvBVBMUXkZoHW6gPSkUfRG1tvaCCikYlVfBe22rVB+8oPvVJq/VF0VattV7SQknlS76J62bP2T1twpk97h/2oWdmJ/P7z87M981ujalUqVIZBaABYBTASpKXGWNq5n+ihQAeI3kgeQF4b2ho6FjT5VpIckyBJ0iuA3APyR3622fdbMICAM/qiP/pnLvEF5AcAPCNln0Zx3Gv6UL4Z7Lgu9YEa+11ADaQvDMx8nsAXNTsHgCDJL8t/XQguTy9yDUb+a57EjC9rUnn9wO4C8CvOqLvNhqNRQXbKOeTgH/h5Vqhv53tTSD5cteagP/CS6eXJcq62wTMht8Sx/GRqTpzYcL7sqOYkARgWWLOvwjgqST8yMjIYcPDw4fPgQk/6X1Xm4C0gOQfJCedc9dndRzANlnVfax/CCas0qfgPhOSAPygHVuT/L2vr8+S3K6gH6TuadsEkmv179xtQhKA8cTcnzEBwNJWi1c7JkjwpLmD1L3AhCIA9yvkPgB7UybUrLUXAzjK17fW9klsYK2tFzVB4HWaSduPm0DhlzrnFmeYMKMoivpJbtXyVYl2mpqg8Hu0bEyySROCADyQhPe/tzKB5NsKslWehFR7s0woHXyeCZIUkdwsT4LJUNIECZuDh2eL/ThvOohkYST5oQQ5TeKE4OBXF4EvYkIURUfL7qBl21LzPmnCHaaM8HkmSFqsgNslWDIpyU6h92wwgcEvaff+JibUxMj+/v7I15PwGcCtepawX+rLoYrppACsaQUfx/G5JN9xzp3fqp28NUHht6QSqttNyPDOufMA7NY6o3nttTIBwNNBwZN8MAF/VQ78emNMT5F2m5kgWWQo8LUE/N4seM3w2oZvZoJkkX7OBw8viuN4WIOU59qFF0VRdArJnzPeDHUcfm0r+N7e3mPkcEP/eVCnMlEUnerfApH8CMD3elQ+c3zWcXjn3OImc/43PZIycwC/0Ud/nT7iqhWEn5rzJJ/IaKNHTmn8KXAePIC3EvCm0/DrisI3WfAEfr2P6soKvy8rvNX397u0zksZ8PKm93kt3y1mZbRxEskf1aBN9Xr9CBMg/JL5gLfWnlzBs4LfFBL8QxU85g/eOXd6IsLbWMEHoFoFz3mHPyNEeEPyXu34hLX28pwIb7xVhFcEHsAbiUSps4qn09VJHZVJAF/r+7vlzrlL5epaeJEcJGrHJHv7O513J/Lv8Ywz93LDi0jepp1bLUC6SN0A4BGSn6sBOw4GnuSZAH7ROq8HB5+a/yvNbMnC9pdMjdTnZ20veKFkdbNE8kkFuWl26dTq/6lC3Fyv14/rmpH3IvmadvQakyGfD/hFkuTOovDSdtDwIgAfK9CFJkMDAwOUUyAAnyQXSdkd0nVJnlUqeBGAr7TDJ5p89ZD8IsuAUsKLZPuTTg8ODh5vCgjAowq5osmcD+YYK1eNRmORD4Jk+ytyD8kbE2d+fuT96+lXSzPyIufcCYkFbmccx6eZHOn2NvWePjXyG0oz8l7W2itSEV+uCfo9zoSGzbv8yBf9gDEoYfr9+oEsE2RNkDxBtjoxSv9Dw6h+0u4XO7leKSW8yKfAh3CNlRZeJMlJC7jfSX6n+cBmki+IYfoN7i3W2nNM2WWtvRbAmyQflungnLtSFsZSj2qlSpVMC/0DDPtPDQaVBT8AAAAASUVORK5CYII=" 
                                     alt="edit"></span>
@@ -124,9 +132,8 @@ function affichageDesCarts(params) {
     });
 }
 
-
 function validationRegex(element, regex) {
-        console.log(element, element.value, regex.test(element.value))
+    console.log(element, element.value, regex.test(element.value))
 
     return regex.test(element.value)
 
@@ -139,37 +146,43 @@ function validationGenerale() {
         validationRegex(Quantity, quantityRegex),
         validationRegex(Price, priceRegex),
         validationRegex(Image, imageRegex),
+        validationRegex(ScientificName, nameRegex),
     ]
     console.log(validationTotale);
-    
+
     return validationTotale.every(validation => validation === true)
 
 }
+ajout_btn.addEventListener("click", (e) => {
+    document.querySelector(".submit-modif").classList.add("hide")
+    document.querySelector(".submit-btn").classList.remove("hide")
 
-let formAjout = document.querySelector(".plant-form")
+})
+
+let form = document.querySelector(".plant-form")
 affichageDesCarts(plantsArray)
 
 function ajouterUnePlant(e) {
 
     e.preventDefault()
     if (validationGenerale()) {
-       
-        let objectForm = Object.fromEntries(new FormData(formAjout))
 
-      objectForm.id = `plt- ${(plantsArray.length + 1).padStart(3, "0")}`
-        
-      plantsArray.push(objectForm)
-      
-      console.log(plantsArray.length);
-      
-      dialog.close() 
-      
-      formAjout.reset()
-      
-      affichageDesCarts(plantsArray)
+        let objectForm = Object.fromEntries(new FormData(form))
 
-    }else {
-          dialog.close()
+        objectForm.id = `plt- ${(plantsArray.length + 1).padStart(3, "0")}`
+
+        plantsArray.push(objectForm)
+
+        console.log(plantsArray.length);
+
+        dialog.close()
+
+        form.reset()
+
+        affichageDesCarts(plantsArray)
+
+    } else {
+        dialog.close()
         Swal.fire({
             title: "Oops.. something is wrong",
             text: "Check the fields and try again",
@@ -180,6 +193,58 @@ function ajouterUnePlant(e) {
 
 }
 
-console.log(formAjout);
-formAjout.addEventListener("submit", ajouterUnePlant)
+console.log(form);
+
+form.addEventListener("submit", ajouterUnePlant)
+
+let parentCard = document.querySelector(".cart-coutener")
+
+parentCard.addEventListener("click", (e) => {
+    if (e.target.closest(".modifier-boton")) {
+        let tragetId = e.target.dataset.id
+        console.log(e.target);
+        plantsArray.forEach(element => {
+            if (element.id == tragetId) {
+                document.querySelector(".submit-btn").classList.add("hide")
+                document.querySelector(".submit-modif").classList.remove("hide")
+                dialog.showModal()
+                id.value = element.id
+                Name.value = element.name
+                Quantity.value = element.quantity
+                Image.value = element.image
+                Price.value = element.price
+                ScientificName.value = element.scientificName
+                Exposition.value = element.exposition
+                Category.value = element.category
+            }
+        });
+    } 
+})
+
+
+let sub_modif = document.querySelector(".submit-modif")
+sub_modif.addEventListener("click", (e) => {
+    if (!validationGenerale()) {
+        dialog.close()
+         Swal.fire({
+            title: "Oops.. something is wrong",
+            text: "Check the fields and try again",
+            icon: "error"
+        }).then(() => dialog.showModal())
+        return
+    }
+    let modifiedObject = Object.fromEntries(new FormData(form))
+    let index = plantsArray.findIndex(p => p.id == modifiedObject.id)
+    plantsArray[index] = modifiedObject
+    dialog.close()
+
+    form.reset()
+    Swal.fire({
+        title: "Good job!",
+        text: "You modifide the card!",
+        icon: "success"
+    });
+    affichageDesCarts(plantsArray)
+
+})
 
