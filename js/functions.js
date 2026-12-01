@@ -199,7 +199,7 @@ form.addEventListener("submit", ajouterUnePlant)
 
 let parentCard = document.querySelector(".cart-coutener")
 
-parentCard.addEventListener("click", (e) => {
+parentCard.addEventListener("click",async (e) => {
     if (e.target.closest(".modifier-boton")) {
         let tragetId = e.target.dataset.id
         console.log(e.target);
@@ -218,19 +218,58 @@ parentCard.addEventListener("click", (e) => {
                 Category.value = element.category
             }
         });
-    } 
+    }if (e.target.closest(".danger")) {
+        let tragetId = e.target.dataset.id
+        let index = plantsArray.findIndex(p => p.id == tragetId)
+
+        const swalWithBootstrapButtons = Swal.mixin({
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: "btn-solid theme-success",
+                cancelButton: "btn-solid theme-danger"
+            },
+        });
+       const result = await swalWithBootstrapButtons.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "No, cancel!",
+            reverseButtons: true
+        })
+         if (result.isConfirmed) {
+                plantsArray.splice(index, 1),
+                    affichageDesCarts(plantsArray),
+                    swalWithBootstrapButtons.fire({
+                        title: "Deleted!",
+                        text: "Your file has been deleted.",
+                        icon: "success"
+            })
+            }
+            else if (result.dismiss === Swal.DismissReason.cancel)
+               
+                swalWithBootstrapButtons.fire({
+                    title: "Cancelled",
+                    text: "Your imaginary file is safe :)",
+                    icon: "error"
+                });
+        };
+
 })
 
 
+
 let sub_modif = document.querySelector(".submit-modif")
-sub_modif.addEventListener("click", (e) => {
+sub_modif.addEventListener("click", async (e) => {
     if (!validationGenerale()) {
         dialog.close()
-         Swal.fire({
+        await Swal.fire({
             title: "Oops.. something is wrong",
             text: "Check the fields and try again",
             icon: "error"
-        }).then(() => dialog.showModal())
+        })
+         dialog.showModal()
         return
     }
     let modifiedObject = Object.fromEntries(new FormData(form))
