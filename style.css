@@ -190,3 +190,13 @@ border:rgb(248, 151, 151) ;
 .contite-palnt{
     padding: 7px;
 }
+.ajout-plant{
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+.ajout-plant>button{
+    padding: 1rem;
+    font-size: larger;
+    font-weight: bold ;
+}
