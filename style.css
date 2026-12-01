@@ -229,3 +229,10 @@ margin-top:1rem ;
 .hide{
     display: none;
 }
+.h1{
+    margin: 1rem;
+    margin-top: 5rem;
+    text-align: center;
+    border: 3px solid red ;
+
+}

@@ -258,8 +258,6 @@ parentCard.addEventListener("click",async (e) => {
 
 })
 
-
-
 let sub_modif = document.querySelector(".submit-modif")
 sub_modif.addEventListener("click", async (e) => {
     if (!validationGenerale()) {
@@ -286,4 +284,25 @@ sub_modif.addEventListener("click", async (e) => {
     affichageDesCarts(plantsArray)
 
 })
+let search=document.querySelector("input[name=search]")
+
+search.addEventListener("input",filter)
+
+let filterCategory = document.querySelector("#filtre-categorie")
+
+filterCategory.addEventListener("change",filter)
+
+function filter() {
+    const text = search.value.toLowerCase().trim()
+    const category = filterCategory.value
+
+    const result = plantsArray.filter(plant =>
+        plant.name.toLowerCase().includes(text) &&
+        (category === "" || plant.category === category)
+    )
+
+    document.querySelector(".h1").classList.toggle("hide", result.length > 0)
+    affichageDesCarts(result)
+    
+}
 
