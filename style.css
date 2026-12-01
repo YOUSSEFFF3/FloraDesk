@@ -225,5 +225,7 @@ border:rgb(248, 151, 151) ;
     font-size: medium;
     font-style: italic;
 margin-top:1rem ;
-
+}
+.hide{
+    display: none;
 }
