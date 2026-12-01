@@ -1,11 +1,16 @@
 import { les_plants } from "./plants.js";
 let plantsArray = les_plants.plants
 console.log(plantsArray);
-
+let expositionArray=[]
 function affichageDesCarts(params) {
     let display_box = document.querySelector(".cart-coutener")
     display_box.innerHTML = ""
     params.forEach(element => {
+        expositionArray.forEach(i => {
+            if (i!=element.exposition) {
+                return  expositionArray.push(element.exposition)    
+            }
+        });
         if (element.quantity<5) {
         display_box.innerHTML += `
     <div class="card" style="width: 25rem;">
@@ -95,6 +100,9 @@ function affichageDesCarts(params) {
     });
 }
 affichageDesCarts(plantsArray)
+console.log(expositionArray);
+
+
 function modification(params) {
     
 }
