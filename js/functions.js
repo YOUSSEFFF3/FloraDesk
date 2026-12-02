@@ -131,7 +131,7 @@ function affichageDesCarts(params) {
                 </div>`
     });
 }
-
+affichageDesCarts(plantsArray)
 function validationRegex(element, regex) {
     console.log(element, element.value, regex.test(element.value))
 
@@ -160,7 +160,7 @@ ajout_btn.addEventListener("click", (e) => {
 })
 
 let form = document.querySelector(".plant-form")
-affichageDesCarts(plantsArray)
+
 
 function ajouterUnePlant(e) {
 
@@ -302,7 +302,30 @@ function filter() {
     )
 
     document.querySelector(".h1").classList.toggle("hide", result.length > 0)
+    document.querySelector(".h1").classList.toggle("hide", result.length > 0)
     affichageDesCarts(result)
     
 }
+const sortSelect = document.querySelector("#tri")
+sortSelect.addEventListener("change",trier)
+ 
+function trier(e) {
+    let choix = sortSelect.value
+    let liste = [...plantsArray]  //chaloe copie  
 
+    if (choix === "name-a-to-z") {
+        liste.sort((a, b) => a.name.localeCompare(b.name))
+    } else if (choix === "name-z-to-a") {
+        liste.sort((a, b) => b.name.localeCompare(a.name))
+    } else if (choix === "price-croissant") {
+        liste.sort((a, b) => a.price - b.price)
+    } else if (choix === "price-décroissant") {
+        liste.sort((a, b) => b.price - a.price)
+    } else if (choix === "quantity-croissant") {
+        liste.sort((a, b) => a.quantity - b.quantity)
+    } else if (choix === "quantity-décroissant") {
+        liste.sort((a, b) => b.quantity - a.quantity)
+    }
+
+    affichageDesCarts(liste)
+}
