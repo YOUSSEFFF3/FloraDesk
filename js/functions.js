@@ -130,6 +130,10 @@ function affichageDesCarts(params) {
                     </div>
                 </div>`
     });
+    let plantNamber=plantsArray.length
+    document.querySelector(".Nombre-tota-plant").innerHTML=plantNamber
+    plantInStorage()
+     prixTotaleDesPlants() 
 }
 affichageDesCarts(plantsArray)
 function validationRegex(element, regex) {
@@ -138,7 +142,21 @@ function validationRegex(element, regex) {
     return regex.test(element.value)
 
 }
-
+function plantInStorage() {
+    let result=0
+    plantsArray.forEach(element => {
+        result+=element.quantity
+    });
+    document.querySelector(".Quantité-globale-plant").innerHTML=result
+}
+function prixTotaleDesPlants() {
+    let prixTotal=0
+    plantsArray.forEach(element => {
+        prixTotal+=element.price
+    });
+    document.querySelector(".Valeur-financière-plant").innerHTML=prixTotal+" DH"
+    
+}
 
 function validationGenerale() {
     let validationTotale = [
