@@ -60,52 +60,55 @@
                     <div class="label-input">
                         <label class="form-label" for="comboboxCountry">Country</label>
                         <div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
-                            <input class="form-control combobox-input" id="comboboxCountry"
+                            <input list="cityList" class="form-control combobox-input" id="comboboxCountry"
                                 placeholder="Pick a country…">
-                                <button >affiche</button>
-                        </div>
-                        <div class="menu">
-                            <button class="menu-item" type="button" data-bs-value="us">United States</button>
-                            <button class="menu-item" type="button" data-bs-value="uk">United Kingdom</button>
-                            <button class="menu-item" type="button" data-bs-value="ca">Canada</button>
+                            <datalist id="cityList">
+                               
+                                <option value="home"></option>
+                            </datalist>
+                            <button class="affiche-ville btn-solid theme-success">Affiche</button>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <h3>Marrakech, Maroc</h3>
+                    <h3 class="citie-Name">auqune ville choisie </h3>
                 </div>
                 <div class="meteo-donne">
                     <div class=" card-translucent cart" style="width: 18rem;">
                         <div class="card-body">
-                            <h4 class="card-title">Translucent card</h4>
-                            <p class="card-text">This card has </p>
+                            <p class="card-text">Temperature</p>
+                            <h2 class="card-title temperature">auqune resulte</h2>
                         </div>
                     </div>
                     <div class="card-translucent cart" style="width: 18rem;">
                         <div class="card-body">
-                            <h4 class="card-title">Translucent card</h4>
-                            <p class="card-text">This card has </p>
+                            <p class="card-text">Vent</p>
+                            <h2 class="card-title Vent">auqune resulte</h2>
                         </div>
                     </div>
                     <div class=" card-translucent cart" style="width: 18rem;">
                         <div class="card-body">
-                            <h4 class="card-title">Translucent card</h4>
-                            <p class="card-text">This card has </p>
+                            <p class="card-text">Precipitation</p>
+                            <h2 class="card-title Precipitation">auqune resulte</h2>
                         </div>
                     </div>
                     <div class=" card-translucent cart" style="width: 18rem;">
                         <div class="card-body">
-                            <h4 class="card-title">Translucent card</h4>
-                            <p class="card-text">This card has </p>
+                            <p class="card-text">Risaue de pluie</p>
+                            <h2 class="card-title pourcentage-pluie">auqune resulte</h2>
                         </div>
                     </div>
                 </div>
+                <!-- <div class="consiel-box">
+                    <div><h3>consiel</h3></div>
+                    <div class="consiel-message">ivaivao</div>
+                </div> -->
             </div>
         </section>
 
         <section class="filtrage">
             <div>
-                <h2># Donne</h2>
+                <h2> Inventaire</h2>
             </div>
             <div class="inputs">
                 <div class="input-group w-25">
@@ -278,5 +281,9 @@
 <script type="module" src="./js/functions.js"></script>
 <script type="module" src="./js/plants.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.19.0/dist/axios.min.js"></script>
+<script type="module" src="./js/meteo.js"></script>
+<script type="module" src="./js/meteoApi.js"></script>
+
 
 </html>
