@@ -310,9 +310,10 @@ let filterCategory = document.querySelector("#filtre-categorie")
 
 filterCategory.addEventListener("change",filter)
 
-function filter() {
+function filter(e) {
     const text = search.value.toLowerCase().trim()
     const category = filterCategory.value
+    
 
     const result = plantsArray.filter(plant =>
         plant.name.toLowerCase().includes(text) &&
