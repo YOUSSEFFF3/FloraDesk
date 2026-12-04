@@ -1,21 +1,21 @@
 import { cities } from "./plants.js";
 import { getMeteo } from "./meteoApi.js";
 
-const METEO_SEARCH_BTN = document.querySelector(".affiche-ville")
-const METEO_SEARCH_INPUT = document.querySelector(".combobox-input")
+const meteo_search_btn = document.querySelector(".affiche-ville")
+const meteo_search_input = document.querySelector(".combobox-input")
 
 let villeMenu = document.querySelector("#cityList")
 function villeButton() {
     cities.forEach(element => {
         villeMenu.innerHTML +=
-            `<option value="${element.city}" data-id="${element.id}">${element.city}</option>`
+            `<option value="${element.city}">`
     });
 }
 let citie_name = "ocean"
 let longetud = 0
 let latutud = 0
 villeButton()
-METEO_SEARCH_INPUT.addEventListener("input", (e) => {
+meteo_search_input.addEventListener("input", (e) => {
     const citie = cities.find(c => c.city === e.target.value)
     if (citie) {
         latutud = citie.lat
@@ -28,8 +28,11 @@ METEO_SEARCH_INPUT.addEventListener("input", (e) => {
          
     }
 })
-METEO_SEARCH_BTN.addEventListener("click", async (e) => {
+meteo_search_btn.addEventListener("click", async (e) => {
     try {
+         if ((latutud == 0)&&(longetud == 0)) {
+        throw new Error("Oops.location undefind")
+    }
         const meteo = await getMeteo(latutud, longetud)
         let current_Weather = meteo.current
         console.log(meteo)
@@ -38,18 +41,12 @@ METEO_SEARCH_BTN.addEventListener("click", async (e) => {
         document.querySelector(".Vent").innerHTML = current_Weather.wind_speed_10m + " Km/h"
         document.querySelector(".Precipitation").innerHTML = current_Weather.precipitation + " mm"
         document.querySelector(".pourcentage-pluie").innerHTML = current_Weather.relative_humidity_2m + " %"
-    if ((latutud == 0)&&(longetud == 0)) {
-         Swal.fire({
-            icon: "error",
-            title: "Oops.location undefind",
-            text: "sorry , we cant get this location so we deside , the ocen well be the best choises in this cas , so go rest your self",
-        }); 
-    }
+   
     } catch (error) { 
         Swal.fire({
             icon: "error",
-            title: "Oops...",
-            text: "Something went wrong!plz try again",
+            title: error,
+            text: "sorry , we cant get this location so we deside to lett you try again" ,
         });
     }
 })
