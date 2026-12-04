@@ -138,21 +138,22 @@ function affichageDesCarts(params) {
 affichageDesCarts(plantsArray)
 function validationRegex(element, regex) {
     console.log(element, element.value, regex.test(element.value))
-
-    return regex.test(element.value)
+    let valid=regex.test(element.value)
+    element.classList.toggle("input-invalid", !valid)
+    return valid
 
 }
 function plantInStorage() {
     let result=0
     plantsArray.forEach(element => {
-        result+=element.quantity
+        result+=Number(element.quantity)
     });
     document.querySelector(".Quantité-globale-plant").innerHTML=result
 }
 function prixTotaleDesPlants() {
     let prixTotal=0
     plantsArray.forEach(element => {
-        prixTotal+=element.price
+        prixTotal+=Number(element.price*element.quantity)
     });
     document.querySelector(".Valeur-financière-plant").innerHTML=prixTotal+" DH"
     
@@ -174,7 +175,7 @@ function validationGenerale() {
 ajout_btn.addEventListener("click", (e) => {
     document.querySelector(".submit-modif").classList.add("hide")
     document.querySelector(".submit-btn").classList.remove("hide")
-
+disableInput(false)
 })
 
 let form = document.querySelector(".plant-form")
@@ -187,11 +188,11 @@ function ajouterUnePlant(e) {
 
         let objectForm = Object.fromEntries(new FormData(form))
 
-        objectForm.id = `plt- ${(plantsArray.length + 1).padStart(3, "0")}`
+        objectForm.id = `plt-${ Date.now()}`
 
         plantsArray.push(objectForm)
 
-        console.log(plantsArray.length);
+        console.log(objectForm.id );
 
         dialog.close()
 
@@ -210,7 +211,12 @@ function ajouterUnePlant(e) {
     }
 
 }
-
+function disableInput(boleen){
+     Image.readOnly=boleen
+                ScientificName.readOnly=boleen
+                Name.readOnly=boleen
+                Exposition.readOnly=boleen
+}
 console.log(form);
 
 form.addEventListener("submit", ajouterUnePlant)
@@ -219,7 +225,7 @@ let parentCard = document.querySelector(".cart-coutener")
 
 parentCard.addEventListener("click",async (e) => {
     if (e.target.closest(".modifier-boton")) {
-        let tragetId = e.target.dataset.id
+        let tragetId = e.target.closest(".modifier-boton").dataset.id
         console.log(tragetId);
         plantsArray.forEach(element => {
             if (element.id == tragetId) {
@@ -234,6 +240,8 @@ parentCard.addEventListener("click",async (e) => {
                 ScientificName.value = element.scientificName
                 Exposition.value = element.exposition
                 Category.value = element.category
+                
+                disableInput(true)
             }
         });
     }if (e.target.closest(".danger")) {
@@ -277,7 +285,12 @@ parentCard.addEventListener("click",async (e) => {
         };
 
 })
-
+let closeBtn=document.querySelector(".button-close")
+closeBtn.addEventListener("click",(e)=>{
+    console.log(e.target);
+    form.reset()
+    disableInput(false)
+})
 let sub_modif = document.querySelector(".submit-modif")
 sub_modif.addEventListener("click", async (e) => {
     if (!validationGenerale()) {
@@ -293,6 +306,8 @@ sub_modif.addEventListener("click", async (e) => {
     let modifiedObject = Object.fromEntries(new FormData(form))
     let index = plantsArray.findIndex(p => p.id == modifiedObject.id)
     plantsArray[index] = modifiedObject
+    console.log(plantsArray[index]);
+    
     dialog.close()
 
     form.reset()
@@ -332,7 +347,9 @@ sortSelect.addEventListener("change",trier)
  
 function trier(e) {
     let choix = sortSelect.value
-    let liste = [...plantsArray]  //chaloe copie  
+    let liste = [...plantsArray]  //chaloe copie 
+    console.log([...plantsArray]);
+     
 
     if (choix === "name-a-to-z") {
         liste.sort((a, b) => a.name.localeCompare(b.name))
@@ -350,3 +367,4 @@ function trier(e) {
 
     affichageDesCarts(liste)
 }
+console.log(navigator.geolocation.getCurrentPosition.coords)
