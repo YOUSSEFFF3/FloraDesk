@@ -1,62 +1,57 @@
 # 🌿 FloraDesk — Gestion de pépinière & météo agricole
 
-Application web 100 % **JavaScript Vanilla (ES6+)** qui permet à une pépinière de gérer son inventaire de plantes, de suivre ses indicateurs clés et de consulter la météo de sa ville pour adapter l'arrosage.
+Application web en JavaScript Vanilla (ES6+) qui permet à une pépinière de gérer son inventaire de plantes, de suivre ses indicateurs clés et de consulter la météo de sa ville pour adapter l'entretien et l'arrosage.
 
-> Projet Front-End — Brief YouCode « FloraDesk » (30/11/2026 → 04/12/2026).
+Projet Front-End — Brief « FloraDesk » (30/11/2026 → 04/12/2026).
 
 ## Fonctionnalités
 
-- **Tableau de bord** : nombre de références, quantité totale, valeur du stock (DH), calculés avec `filter` / `reduce`.
-- **Inventaire (CRUD complet)** : chargement initial depuis `plants.json`, ajout, modification (modale pré-remplie), suppression avec confirmation.
-- **Badge « Stock critique »** : affiché automatiquement quand `quantité <= 5`.
-- **Validation Regex en temps réel** : nom, catégorie, exposition, quantité entière, prix positif, URL image optionnelle, avec messages accessibles (`aria-invalid`, `aria-describedby`, `role="alert"`).
-- **Recherche, filtre, tri** : recherche par nom commun ou scientifique (insensible à la casse et aux accents), filtre par catégorie, tri par nom, prix et quantité.
-- **Météo par ville** (Open-Meteo, sans clé API) : température, vent, précipitations et conseil d'entretien ; loader et messages d'erreur (ville introuvable, réseau coupé).
-- **États d'interface** : chargement, vide (inventaire vide / aucun résultat) et erreur.
-- **Bonus** : persistance `localStorage` (inventaire + dernière ville).
+* **Tableau de bord** : nombre de plantes, quantité totale en stock et valeur financière totale (DH), mis à jour automatiquement.
+* **Inventaire (CRUD complet)** : chargement initial depuis `plants.js`, ajout dans une modale, modification (modale pré-remplie), suppression avec confirmation (SweetAlert2).
+* **Stock critique** : un message d'alerte s'affiche sur la carte quand la quantité est inférieure à 5.
+* **Validation Regex** : nom, nom scientifique, quantité (entier), prix (positif, 2 décimales maximum) et URL de l'image. Les champs invalides passent en rouge et une alerte s'affiche.
+* **Recherche, filtre, tri** : recherche par nom, filtre par catégorie, tri par nom, prix et quantité.
+* **Message de liste vide** : « Aucune carte ne correspond à vos filtres » quand aucun résultat n'est trouvé.
+* **Météo par ville** (Open-Meteo, sans clé API) : choix d'une ville du Maroc dans une liste, puis affichage de la température ressentie, du vent et des précipitations.
 
 ## Technologies
 
-HTML5 sémantique · Tailwind CSS (CDN) + CSS3 (variables, transitions) · JavaScript ES6+ (modules, `fetch`, `async/await`) · Open-Meteo Forecast & Geocoding API · Git / GitHub.
+HTML5 · CSS3 + Bootstrap (CDN) · JavaScript ES6+ (modules, `async/await`) · Axios · SweetAlert2 · API Open-Meteo Forecast · Git / GitHub.
 
 ## Architecture
 
 ```
-floradesk/
+FloraDesk/
 ├── index.html
-├── plants.json
-├── css/style.css
+├── style.css
+├── README.md
+├── .gitignore
 └── js/
-    ├── main.js        # point d'entrée, événements, orchestration
-    ├── state.js       # données en mémoire, CRUD, KPIs, recherche/filtre/tri, localStorage
-    ├── api.js         # fetch plants.json + Open-Meteo (geocoding + forecast)
-    ├── validation.js  # expressions régulières et messages d'erreur
-    └── render.js      # affichage DOM uniquement
+    ├── functions.js   # affichage des cartes, CRUD, validation, recherche / filtre / tri, KPIs
+    ├── meteo.js       # choix de la ville et affichage de la météo
+    ├── meteoApi.js    # requête Axios vers Open-Meteo
+    └── plants.js      # données initiales (plantes et villes)
 ```
-
-Séparation stricte : **données** (`state.js`) · **API** (`api.js`) · **rendu DOM** (`render.js`).
 
 ## Lancer le projet
 
-`fetch('plants.json')` ne fonctionne pas en ouvrant `index.html` directement (`file://`). Il faut un petit serveur local :
+Les modules JavaScript (`import` / `export`) ne fonctionnent pas en ouvrant `index.html` directement (`file://`). Il faut un petit serveur local :
 
-- **VS Code** : extension *Live Server* → clic droit sur `index.html` → *Open with Live Server*.
-- ou en terminal : `python3 -m http.server 8000` puis ouvrir <http://localhost:8000>.
+* **VS Code** : extension Live Server → clic droit sur `index.html` → *Open with Live Server*.
+* **ou en terminal** : `python3 -m http.server 8000`, puis ouvrir http://localhost:8000.
 
 ## Scénario de test
 
-1. Responsive : 375 px, 768 px, 1440 px + navigation clavier (Tab).
-2. Regex : nom vide, prix `-20`, quantité `abc` → soumission bloquée.
-3. CRUD : ajouter *Menthe Verte* (15 DH, stock 8), passer le stock à 4 → badge « Stock critique ».
-4. Météo : Agadir → Berkane, puis mode *Offline* (DevTools) → message d'erreur sans crash.
-5. Recherche `xyz123` → empty state ; filtre catégorie + tri prix décroissant.
+1. **Responsive** : tester à 375 px, 768 px et 1440 px.
+2. **Validation** : saisir un nom avec des chiffres (`Menthe123`) ou un prix négatif → les champs deviennent rouges et l'ajout est bloqué.
+3. **CRUD** : ajouter *Menthe Verte* (15 DH, stock 8), puis modifier le stock à 4 → le message « Stock critique » apparaît.
+4. **Météo** : choisir *Agadir*, puis *Berkane* → les valeurs sont mises à jour.
+5. **Recherche** : taper `xyz123` → message de liste vide. Puis combiner filtre par catégorie et tri par prix décroissant.
 
 ## Captures d'écran
 
-_À ajouter : desktop, tablette, mobile, badge stock critique, état d'erreur météo._
+À ajouter : desktop, tablette, mobile, stock critique, météo.
 
-## Auteure
+## Auteur
 
-Saida Azeroual — BTS SRI, Centre BTS Essaouira.
-
-   
+Youssef Balha
