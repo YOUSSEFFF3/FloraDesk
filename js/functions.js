@@ -109,11 +109,14 @@ function validationRegex(element, regex) {
 
         }
 function plantInStorage() {
-            let result =  plantsArray.reduce((totale,element) => totale + Number(element.quantity));
-            document.querySelector(".Quantité-globale-plant").innerHTML = result
-        }
+    let result = plantsArray.reduce((totale, element) => {
+        return totale + Number(element.quantity)
+    }, 0)
+
+    document.querySelector(".Quantité-globale-plant").innerHTML = result
+}
 function prixTotaleDesPlants() {
-            let prixTotal = plantsArray.forEach((totale,element) =>  totale + Number(element.price * element.quantity));
+            let prixTotal = plantsArray.reduce((totale,element) =>{ return  totale + Number(element.price * element.quantity)},0);
             document.querySelector(".Valeur-financière-plant").innerHTML = prixTotal + " DH"
         }
 function validationGenerale() {
