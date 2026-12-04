@@ -109,21 +109,13 @@ function validationRegex(element, regex) {
 
         }
 function plantInStorage() {
-            let result = 0
-            plantsArray.forEach(element => {
-                result += Number(element.quantity)
-            });
+            let result =  plantsArray.reduce((totale,element) => totale + Number(element.quantity));
             document.querySelector(".Quantité-globale-plant").innerHTML = result
         }
 function prixTotaleDesPlants() {
-            let prixTotal = 0
-            plantsArray.forEach(element => {
-                prixTotal += Number(element.price * element.quantity)
-            });
+            let prixTotal = plantsArray.forEach((totale,element) =>  totale + Number(element.price * element.quantity));
             document.querySelector(".Valeur-financière-plant").innerHTML = prixTotal + " DH"
-
         }
-
 function validationGenerale() {
             let validationTotale = [
                 validationRegex(Name, NAME_REGEX),
@@ -134,7 +126,7 @@ function validationGenerale() {
             ]
             console.log(validationTotale);
 
-            return validationTotale.every(validation => validation === true)
+            return validationTotale.every(validation => validation)
 
         }
 ajout_btn.addEventListener("click", (e) => {
