@@ -1,5 +1,5 @@
-import { cities } from "./plants.js";
-import { getMeteo } from "./meteoApi.js";
+import { cities } from "../Data/plants.js";
+import { getMeteo } from "../api/meteoApi.js";
 
 const meteo_search_btn = document.querySelector(".affiche-ville")
 const meteo_search_input = document.querySelector(".combobox-input")
@@ -46,7 +46,7 @@ meteo_search_btn.addEventListener("click", async (e) => {
         Swal.fire({
             icon: "error",
             title: error,
-            text: "sorry , we cant get this location so we deside to lett you try again" ,
+            text: "sorry , we cant get this location so we deside to let you try again" ,
         });
     }
 })
