@@ -45,7 +45,7 @@ meteo_search_btn.addEventListener("click", async (e) => {
     } catch (error) { 
         Swal.fire({
             icon: "error",
-            title: error,
+            title: error.message,
             text: "sorry , we cant get this location so we deside to let you try again" ,
         });
     }
