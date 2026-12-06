@@ -66,7 +66,7 @@ function affichageDesCarts(params) {
                                 <span class="chip contite-palnt theme-primary">${element.quantity}<span>en stock</span></span>
                             </div>
                         </div>
-                        ${stockCritique(element)}
+                        ${stockCritique(element.quantity)}
                         <div class="crud-buttons">
                             <button class="icon-btn modifier-boton" title="Modifier" aria-label="Modifier" data-id="${element.id}">
                                 <span class="bi bi-pencil">
@@ -80,22 +80,23 @@ function affichageDesCarts(params) {
                     </div>
                      </div>`
 
-        display_box.innerHTML += plantCart
-
-        document.querySelector(".Nombre-tota-plant").innerHTML = plantsArray.length
-        
-        plantInStorage()
-        
-        prixTotaleDesPlants()
+                     display_box.innerHTML += plantCart
     })
+
+    document.querySelector(".Nombre-tota-plant").innerHTML = plantsArray.length
+
+    plantInStorage()
+
+    prixTotaleDesPlants()
 }
 
 function stockCritique(element) {
-    if (element.quantity <= 5) {
+    if (element <= 5) {
         return `<div class="card card-body message-card">
                             <span class="stoke-message">Stock critique — réapprovisionnement conseillé</span>
                         </div>`
     }
+    return ""
 }
 
 affichageDesCarts(plantsArray)
@@ -231,6 +232,7 @@ search.addEventListener("input", filter)
 
 let filterCategory = document.querySelector("#filtre-categorie")
 filterCategory.addEventListener("change", filter)
+
 function filter(e) {
     const text = search.value.toLowerCase().trim()
     const category = filterCategory.value
@@ -271,7 +273,6 @@ function trier(e) {
     affichageDesCarts(liste)
 }
 
-console.log(navigator.geolocation.getCurrentPosition.coords)
 function modifieFunction(e) {
     let tragetId = e.target.closest(".modifier-boton").dataset.id
     console.log(tragetId);
