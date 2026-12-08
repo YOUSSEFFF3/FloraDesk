@@ -32,7 +32,7 @@ meteo_search_btn.addEventListener("click", async (e) => {
     try {
          if ((latutud == 0)&&(longetud == 0)) {
         throw new Error("Oops.location undefind")
-    }
+        } 
         const meteo = await getMeteo(latutud, longetud)
         let current_Weather = meteo.current
         console.log(meteo)

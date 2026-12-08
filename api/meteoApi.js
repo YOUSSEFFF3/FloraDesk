@@ -12,3 +12,9 @@ export async function getMeteo(lat, long) {
   })
   return response.data
 }
+function alphabetPosition(text) {
+  let array =text.split("")
+  let sortedText=array.toLowerCase().trim()
+
+  return text;
+}
